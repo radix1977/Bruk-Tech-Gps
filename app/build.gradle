@@ -1,0 +1,7 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'pl.bruktech.gps'
+    compileSdk 35
+    defaultConfig { applicationId 'pl.bruktech.gps'; minSdk 29; targetSdk 34; versionCode 1; versionName '1.0' }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
