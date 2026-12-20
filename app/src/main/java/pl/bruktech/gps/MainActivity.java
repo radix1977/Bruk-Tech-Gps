@@ -45,7 +45,7 @@ public class MainActivity extends Activity {
     }
     @Override public void onCreate(Bundle b){super.onCreate(b);
         ScrollView scroll=new ScrollView(this); LinearLayout root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);root.setPadding(dp(20),dp(16),dp(20),dp(24));root.setBackgroundColor(Color.rgb(243,247,244));scroll.addView(root);setContentView(scroll);
-        TextView heading=text("Bruk-Tech GPS",28);heading.setTypeface(null,1);root.addView(heading);
+        TextView heading=text("Bruk-Tech GPS",28);heading.setTypeface(null,android.graphics.Typeface.BOLD);root.addView(heading);
         root.addView(text("Dokumentacja zdjęciowa budów • lokalnie, bez internetu",15));
         int number=android.text.InputType.TYPE_CLASS_NUMBER|android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL|android.text.InputType.TYPE_NUMBER_FLAG_SIGNED;
         lat=field(root,"Szerokość GPS", "52.5402222222",number);lon=field(root,"Długość GPS","17.629750",number);radius=field(root,"Promień [m]","250",number);
