@@ -15,6 +15,10 @@ final class PhotoRules {
     static boolean inDates(LocalDateTime date, LocalDate from, LocalDate to) {
         return date != null && !date.toLocalDate().isBefore(from) && !date.toLocalDate().isAfter(to);
     }
+    // Conservative UTC bounds cover EXIF local dates even when the timezone differs.
+    static long indexStart(LocalDate from) { return from.minusDays(1).atStartOfDay(java.time.ZoneOffset.UTC).toInstant().toEpochMilli(); }
+    static long indexEnd(LocalDate to) { return to.plusDays(2).atStartOfDay(java.time.ZoneOffset.UTC).toInstant().toEpochMilli(); }
+    static int percent(int done,int count) { return count<=0?100:(int)Math.min(100,Math.max(0,100L*done/count)); }
     static String exportName(int sequence, LocalDateTime date, String name) {
         String safe = name == null ? "zdjecie.jpg" : name.replaceAll("[\\\\/\\p{Cntrl}:*?\"<>|]", "_");
         if (safe.trim().isEmpty()) safe = "zdjecie.jpg";

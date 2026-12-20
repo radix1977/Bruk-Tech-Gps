@@ -17,6 +17,11 @@ public class PhotoRulesTest {
         check(!PhotoRules.inDates(start.minusDays(1).atTime(23,59),start,end),"before");
         check(!PhotoRules.inDates(end.plusDays(1).atStartOfDay(),start,end),"after");
         check(!PhotoRules.inDates(null,start,end),"missing date");
+        check(PhotoRules.indexStart(start)==Instant.parse("2026-05-31T00:00:00Z").toEpochMilli(),"index lower buffer");
+        check(PhotoRules.indexEnd(end)==Instant.parse("2026-12-22T00:00:00Z").toEpochMilli(),"index upper buffer");
+        check(PhotoRules.percent(0,100)==0&&PhotoRules.percent(50,100)==50&&PhotoRules.percent(100,100)==100,"progress");
+        check(PhotoRules.percent(0,0)==100,"empty");
+        check(PhotoRules.percent(1,3)==33,"round down");
         String path=PhotoRules.zipPath(1,start.atTime(8,3,2),"../IMG.jpg");
         check(path.equals("2026-06-01/000001_080302_.._IMG.jpg"),"safe path");
         check(!PhotoRules.zipPath(2,start.atTime(8,3,2),"../IMG.jpg").equals(path),"unique names");

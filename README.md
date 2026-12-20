@@ -11,7 +11,8 @@ Aplikacja do segregowania lokalnych zdjęć budowy według GPS i daty wykonania.
 ## Używanie aplikacji
 
 - Sprawdź współrzędne, promień i daty. Pusta data końcowa oznacza dzień bieżący.
-- Kliknij Skanuj zdjęcia. Przyznaj dostęp do wszystkich zdjęć oraz metadanych lokalizacji.
+- Kliknij Skanuj zdjęcia. Przyznaj dostęp do wszystkich zdjęć oraz metadanych lokalizacji. Wersja 1.1 najpierw filtruje DATE_TAKEN w MediaStore (z jednodniowym buforem UTC po obu stronach), włącza daty puste i niedodatnie, a następnie sprawdza dokładny zakres EXIF. Jeśli indeks zawiera błędną datę poza buforem, wybierz Pełne skanowanie.
+- Pasek postępu pokazuje procent i liczbę kandydatów, nie całej galerii. Anuluj skanowanie odrzuca częściowy wynik. Parametry i tryb są zapamiętywane lokalnie.
 - Wyniki są uporządkowane według daty i godziny od najstarszych, z odległością od pinezki w metrach. Lista wyświetla do 1000 pozycji, eksport obejmuje wszystkie znalezione zdjęcia.
 - Kliknij Zapisz ZIP według dat albo Kopiuj wyniki do folderów według dat. Wybierz lokalny folder. Podfoldery mają nazwy RRRR-MM-DD, a pliki zawierają numer kolejny, godzinę i oryginalną nazwę.
 - Oryginały nie są usuwane, przenoszone ani rekompresowane. Potrzebne jest wolne miejsce na kopie. Wybierz pamięć telefonu zamiast dostawcy chmurowego.
@@ -20,7 +21,7 @@ Aplikacja do segregowania lokalnych zdjęć budowy według GPS i daty wykonania.
 
 ## Aktualizacje
 
-Workflow tworzy APK debug podpisany kluczem debug wygenerowanym na serwerze. Klucz może być inny przy kolejnych kompilacjach. Do regularnych aktualizacji bez odinstalowywania należy skonfigurować stały prywatny klucz podpisujący w GitHub Actions Secrets; nie umieszczać go w repozytorium.
+Workflow domyślnie tworzy APK debug podpisany kluczem wygenerowanym na serwerze. Klucz z wersji 1.0 nie był zachowany, więc aktualizacja może wymagać odinstalowania aplikacji (nie zdjęć). Dla kolejnych kompilacji można ustawić sekret BRUKTECH_DEBUG_KEYSTORE_B64 w Settings → Secrets and variables → Actions. Ma zawierać Base64 prywatnego debug.keystore (alias androiddebugkey, hasło android). Zachowaj klucz prywatnie i nie umieszczaj go w repozytorium. Użycie nowego klucza po raz pierwszy wymaga ponownej instalacji, ale następne kompilacje z tym samym kluczem pozwolą aktualizować aplikację.
 
 ## Kompilacja lokalna
 

@@ -33,11 +33,20 @@ jobs:
           echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
       - name: Testy filtrowania i nazw plików
         run: bash tests/run.sh
+      - name: Opcjonalny stały klucz podpisu
+        env:
+          BRUKTECH_DEBUG_KEYSTORE_B64: ${{ secrets.BRUKTECH_DEBUG_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$BRUKTECH_DEBUG_KEYSTORE_B64" ]; then
+            umask 077
+            mkdir -p "$HOME/.android"
+            printf '%s' "$BRUKTECH_DEBUG_KEYSTORE_B64" | base64 --decode > "$HOME/.android/debug.keystore"
+          fi
       - name: Skompiluj i podpisz APK debug
         run: gradle --no-daemon :app:assembleDebug :app:lintDebug
       - name: Sprawdź podpis APK
         run: |
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose app/build/outputs/apk/debug/app-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs app/build/outputs/apk/debug/app-debug.apk
           mkdir -p dist
           cp app/build/outputs/apk/debug/app-debug.apk dist/Bruk-Tech-GPS.apk
           cd dist
